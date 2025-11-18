@@ -1,0 +1,75 @@
+@model ClassDemo.Models.StudentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Student</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Student.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Student.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Student.Major)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Student.Major)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Student.DoB)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Student.DoB)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Student.Photo)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Student.Photo != null)
+            {
+                var base64 = Convert.ToBase64String(Model.Student.Photo);
+                var imgSrc = $"data:image/jpg;base64,{base64}";
+                <img src="@imgSrc" width="100" height="100" />
+
+                <img src="@Url.Action("GetStudentPhoto", "Student", new { Model.Student.Id })" width="100" height="100" />
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Student.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
+<h5>Courses</h5>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Courses)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Courses)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-controller="Course" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-controller="Course" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-controller="Course" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
